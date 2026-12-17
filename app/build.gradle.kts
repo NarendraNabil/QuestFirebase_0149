@@ -43,6 +43,8 @@ dependencies {
     implementation(libs.firebase.firestore)
     implementation(libs.firebase.analytics)
     implementation(libs.coroutines.play.services)
+    // navigasi
+    implementation(libs.navigation.compose)
 
 
     implementation(libs.androidx.activity.compose)
