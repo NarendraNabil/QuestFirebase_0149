@@ -1,3 +1,15 @@
 <resources>
-    <string name="app_name">firebase</string>
+    <string name="app_name">Data Firebase</string>
+    <string name="entry_siswa">Tambah Siswa</string>
+    <string name="detail_siswa">Detail Siswa</string>
+    <string name="edit_siswa">Edit Siswa</string>
+    <string name="back">Kembali</string>
+    <string name="loading">Memuat...</string>
+    <string name="gagal">Gagal memuat data</string>
+    <string name="retry">Coba Lagi</string>
+    <string name="btn_submit">Simpan</string>
+    <string name="nama">Nama Siswa</string>
+    <string name="alamat">Alamat Siswa</string>
+    <string name="telpon">Telpon Siswa</string>
+    <string name="required_field">* Harus diisi</string>
 </resources>
