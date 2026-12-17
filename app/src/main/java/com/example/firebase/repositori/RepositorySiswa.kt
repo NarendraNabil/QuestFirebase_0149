@@ -73,5 +73,11 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         docRef.set(data).await()
     }
 
-
+    override suspend fun hapusSatuSiswa(id: Long) {
+        require(id != 0L) { "ID siswa tidak boleh kosong" }
+        val query = collection.whereEqualTo("id", id).get().await()
+        val docRef = query.documents.firstOrNull()?.reference
+            ?: throw Exception("Data siswa dengan ID $id tidak ditemukan")
+        docRef.delete().await()
+    }
 }
