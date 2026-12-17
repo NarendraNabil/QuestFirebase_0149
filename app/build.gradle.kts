@@ -45,7 +45,9 @@ dependencies {
     implementation(libs.coroutines.play.services)
     // navigasi
     implementation(libs.navigation.compose)
-
+    // viewmodel
+    implementation(libs.lifecycle.viewmodel.compose)
+    implementation(libs.lifecycle.runtime.compose)
 
     implementation(libs.androidx.activity.compose)
     implementation(libs.androidx.compose.material3)
