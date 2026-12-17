@@ -30,5 +30,16 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         }
     }
 
+    override suspend fun postDataSiswa(siswa: Siswa) {
+        val docRef = if (siswa.id == 0L) collection.document() else collection.document(siswa.id.toString())
+        val id = if (siswa.id == 0L) System.currentTimeMillis() else siswa.id
+        val data = hashMapOf(
+            "id" to id,
+            "nama" to siswa.nama,
+            "alamat" to siswa.alamat,
+            "telpon" to siswa.telpon
+        )
+        docRef.set(data).await()
+    }
 
 }
