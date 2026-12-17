@@ -59,5 +59,19 @@ class FirebaseRepositorySiswa : RepositorySiswa {
         }
     }
 
+    override suspend fun editSatuSiswa(id: Long, siswa: Siswa) {
+        require(id != 0L) { "ID siswa tidak boleh kosong" }
+        val query = collection.whereEqualTo("id", id).get().await()
+        val docRef = query.documents.firstOrNull()?.reference
+            ?: throw Exception("Data siswa dengan ID $id tidak ditemukan")
+        val data = hashMapOf(
+            "id" to id,
+            "nama" to siswa.nama,
+            "alamat" to siswa.alamat,
+            "telpon" to siswa.telpon
+        )
+        docRef.set(data).await()
+    }
+
 
 }
